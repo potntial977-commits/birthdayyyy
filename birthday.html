@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg1:#ff9a9e;
+  --bg2:#fad0c4;
+  --card:#fff0f6;
+  --text:#444;
+  --accent:#ff4f9a;
+  --glow:25px;
+}
+
+body.dark{
+  --bg1:#0b0720;
+  --bg2:#1b1240;
+  --card:#18162a;
+  --text:#f2e9ff;
+  --accent:#ff7acb;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  transition:.5s;
+}
+
+/* 🌙 TOGGLE */
+.dark-toggle{
+  position:fixed;
+  top:18px;
+  right:18px;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  border:none;
+  background:#00000055;
+  color:white;
+  font-size:1.2rem;
+  cursor:pointer;
+  z-index:999;
+}
+
+.section{
+  display:none;
+  width:90%;
+  max-width:900px;
+  height:90vh;
+  background:var(--card);
+  border-radius:25px;
+  padding:40px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(255,105,180,0.3);
+  overflow-y:auto;
+  position:relative;
+}
+.section.active{display:block;}
+.section.locked{overflow:hidden;}
+
+h1{
+  font-family:'Pacifico',cursive;
+  color:var(--accent);
+  font-size:3rem;
+  margin-bottom:20px;
+}
+
+p{font-size:1.2rem;color:var(--text);margin:15px 0;}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:var(--accent);
+  color:white;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:.3s;
+  margin-top:25px;
+}
+button:hover{transform:scale(1.05);}
+
+img{max-width:100%;border-radius:20px;}
+
+.glow{
+  animation:glowPulse 2.5s ease-in-out infinite;
+  text-shadow:
+    0 0 calc(var(--glow) * .5) var(--accent),
+    0 0 var(--glow) var(--accent),
+    0 0 calc(var(--glow) * 1.8) var(--accent);
+}
+
+@keyframes glowPulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.04);}
+}
+
+/* MEMORY GRID */
+.memory-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:25px;
+  margin-top:30px;
+}
+
+.memory-card{
+  position:relative;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(255,79,154,.35);
+  transition:.4s;
+}
+.memory-card img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+}
+.overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Pacifico',cursive;
+  font-size:1.3rem;
+  color:white;
+  background:linear-gradient(to top,rgba(255,79,154,0.85),rgba(255,79,154,0.2));
+  opacity:0;
+  transition:.4s;
+}
+.memory-card:hover .overlay{opacity:1;}
+.memory-card:hover{transform:translateY(-8px) scale(1.03);}
+
+/* 🔒 LOCK */
+.lock-screen{margin-top:50px;}
+.lock-heart{font-size:4.5rem;}
+.lock-input{
+  padding:14px;
+  width:220px;
+  border-radius:30px;
+  border:2px solid var(--accent);
+  text-align:center;
+}
+
+/* 💖 FIXED PHOTO CLOUD */
+.photo-cloud{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:25px;
+  padding:20px;
+  position:relative;
+}
+
+/* image wrapper */
+.photo{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+}
+
+/* image */
+.photo img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  transition:.6s;
+  animation:floatPic 5s ease-in-out infinite;
+}
+
+/* blur layer */
+.photo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  backdrop-filter:blur(0px);
+  background:rgba(255,255,255,0.05);
+  transition:.6s;
+}
+
+/* hover effect */
+.photo:hover img{
+  transform:scale(1.15);
+}
+.photo:hover::after{
+  backdrop-filter:blur(8px);
+}
+
+/* float animation */
+@keyframes floatPic{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:.8s;}
+.reveal.show{opacity:1;transform:translateY(0);}
+.reveal-img{opacity:0;transform:scale(.95);transition:.9s;}
+.reveal-img.show{opacity:1;transform:scale(1);}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  bottom:-50px;
+  animation:float 6s infinite;
+  color:var(--accent);
+}
+@keyframes float{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:-10px;
+  animation:fall 4s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);}
+}
+
+/* 🤍 HEART CONFETTI (FINAL SLIDE ONLY) */
+.heart-confetti {
+  position: fixed;
+  top: -20px;
+  color: white;
+  font-size: 18px;
+  animation: heartFall 6s linear forwards;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes heartFall {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* 💗 STRONGER GLOW LEVELS (ADDITIVE ONLY) */
+.glow-boost {
+  --glow: 55px;
+  animation: glowPulse 1.4s ease-in-out infinite;
+}
+
+/* 🤍 HEART BURST (FINAL MOMENT) */
+.heart-burst {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 22px;
+  color: white;
+  animation: burst 3s ease-out forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: translate(0,0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.5);
+  }
+}
+/* 🖤 FINAL FADE OVERLAY */
+.final-fade {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 3s ease;
+  z-index: 10000;
+}
+
+.final-fade.show {
+  opacity: 1;
+}
+
+.final-text {
+  font-family: 'Pacifico', cursive;
+  color: white;
+  font-size: 4rem;
+  text-shadow:
+    0 0 25px white,
+    0 0 50px white;
+  opacity: 0;
+  animation: finalText 3s ease forwards;
+}
+
+@keyframes finalText {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<button class="dark-toggle" onclick="toggleDark()">🌙</button>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SECTION 1 -->
+<div class="section active" id="section1">
+  <h1 class="reveal">Happy Birthday <span id="name1"></span> 💕</h1>
+  <img width="200" src="giphy.gif">
+  <p class="reveal">Today is all about YOU 🧎</p>
+  <button onclick="nextSection(1)">Nextttttt 💖</button>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section" id="section2">
+  <h1>Our Memories 🔒</h1>
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-heart" id="lockHeart">🤍</div>
+    <p id="lockMessage">What do I call my baby the most ?💌</p>
+    <input class="lock-input" id="passwordInput" oninput="checkNameLive()">
+  </div>
+
+  <div id="memoriesContent" style="display:none;">
+    <div class="memory-grid">
+      <div class="memory-card"><img src="moments1.png"><div class="overlay">Thankful to have you 💕</div></div>
+      <div class="memory-card"><img src="moments2.png"><div class="overlay">My favorite us 🥹</div></div>
+      <div class="memory-card"><img src="moments3.png"><div class="overlay">Forever till eternity 💍</div></div>
+      <div class="memory-card"><img src="moments4.png"><div class="overlay">Always you Sanuu 💖</div></div>
+    </div>
+    <button onclick="nextSection(2)">Nexttt 💗</button>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section" id="section3">
+  <h1 class="reveal">YOU EVERYWHERE 🧎🤍</h1>
+
+  <div class="photo-cloud">
+    <div class="photo"><img src="op1.png"></div>
+    <div class="photo"><img src="op2.png"></div>
+    <div class="photo"><img src="op3.png"></div>
+    <div class="photo"><img src="op4.png"></div>
+    <div class="photo"><img src="op5.png"></div>
+    <div class="photo"><img src="op6.png"></div>
+    <div class="photo"><img src="op7.png"></div>
+    <div class="photo"><img src="op9.png"></div>
+    <div class="photo"><img src="op10.png"></div>
+    <div class="photo"><img src="op11.png"></div>
+    <div class="photo"><img src="op12.png"></div>
+    <div class="photo"><img src="op13.png"></div>
+    <div class="photo"><img src="op15.png"></div>
+    <div class="photo"><img src="op16.png"></div>
+    <div class="photo"><img src="op17.png"></div>
+    <div class="photo"><img src="op18.png"></div>
+    <div class="photo"><img src="op19.png"></div>
+    <div class="photo"><img src="op20.png"></div>
+    <div class="photo"><img src="op21.png"></div>
+    <div class="photo"><img src="op22.png"></div>
+    <div class="photo"><img src="op23.png"></div>
+  </div>
+
+  <p class="reveal">Everywhere I look… its only you and you 🩷</p>
+  <button onclick="nextSection(3)">Nexttt 🌷</button>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section" id="section4">
+  <h1 class="reveal">Just For You MY LADY 🌸</h1>
+  <p class="reveal"><span id="name2"></span>, YOU are my EVERYTHING and ILOVEYOUSOMUCHHH BABBYYYYYY 💕</p>
+  <img width="300" src="giphy2.gif" class="reveal-img">
+  <button  onclick="nextSection(4)">One Last Thingg 💌</button>
+</div>
+
+<!-- FINAL -->
+<div class="section locked" id="section5">
+  <h1 class="reveal glow"> 🤍</h1>
+  <p id="typeText" class="reveal glow"></p>
+</div>
+<!-- 🖤 FINAL FADE -->
+<div class="final-fade" id="finalFade">
+  <div class="final-text">I Love You 🤍</div>
+</div>
+
+<script>
+const HER_NAME="Sanu";
+name1.innerText=name2.innerText=HER_NAME;
+
+/* MUSIC */
+document.body.addEventListener("click",()=>{
+  bgMusic.play();
+},{once:true});
+
+/* SECTION SWITCH */
+function nextSection(n){
+  document.getElementById("section"+n).classList.remove("active");
+  const next=document.getElementById("section"+(n+1));
+  next.classList.add("active");
+  if(n+1===5){confetti();typeWriter();}
+}
+
+/* REVEAL */
+const observer=new IntersectionObserver(e=>{
+  e.forEach(x=>x.isIntersecting && x.target.classList.add("show"));
+},{threshold:.15});
+document.querySelectorAll(".reveal,.reveal-img").forEach(el=>observer.observe(el));
+
+/* LOCK */
+function checkNameLive(){
+  const v=passwordInput.value.trim();
+  if(v===""){lockHeart.innerHTML="🤍";return;}
+  if(HER_NAME.startsWith(v)){lockHeart.innerHTML="💖";}
+  else{lockHeart.innerHTML="💔";}
+  if(v===HER_NAME){
+    lockMessage.innerText="Welcome, my love 💕";
+    lockScreen.style.display="none";
+    memoriesContent.style.display="block";
+  }
+}
+
+/* HEARTS */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},600);
+
+/* 🤍 HEART CONFETTI (FINAL SLIDE) */
+function confetti(){
+  for(let i = 0; i < 120; i++){
+    const h = document.createElement("div");
+    h.className = "heart-confetti";
+    h.innerHTML = "🤍";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (14 + Math.random() * 20) + "px";
+    h.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+  }
+}
+
+/* 💗 HEART BURST WHEN TYPING FINISHES */
+function heartBurstFinal(){
+  for(let i=0;i<90;i++){
+    const h=document.createElement("div");
+    h.className="heart-burst";
+    h.innerHTML="🤍";
+    h.style.setProperty("--x",(Math.random()*500-250)+"px");
+    h.style.setProperty("--y",(Math.random()*500-250)+"px");
+    h.style.fontSize=(18+Math.random()*22)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+
+
+/* TYPEWRITER */
+const loveMsg="HAPPIESTT 16TH BIRTHDAY MY KUCHUPUCHUUU , Iloveyoussomuch imissyousomuchh you mean the world for me you are my EACH and EVERYTHING i ever wanted , this website is a samll gift for YOU and US cause its our first birthday of yours together so i wanted to make it memorable hoped you liked this website but whats more important is its your fucking birthday babby YAYYAYAYAYYAYAYAYY i cant control my excitment huhu you are sososoososo mineee babbyyyy stay happy , stay blessed always do progress and step up in every stage of your life i am always ALWAYS and i am always proud of you no matter what , you already are in 16th level of your life and already doing too greattt i am sosoosos proud of you iloveyou i will alwaysss you are so amazing that you can never ever be unlovedd babbyy maintain this personality always its the one that i met with and fell in love with so please please alwayss be this kuchpuchuuu prasamsha cute , nakhre wali malkin plspsspsls iloveyou and lovee you soo sosoos much that words cant explainn so blessed to have PRASAMHA in my fucking life , ONCE AGAIN Happyyy fuckingg Birthdayyy enjoyy your dayyy MY QUEEN you are the best of the bestttt ENJOYYYYYYYYYY SANUUUUU 🤍🥹 ";
+let ti=0;
+function typeWriter(){
+  if(ti<loveMsg.length){
+    const ch = loveMsg.charAt(ti++);
+    typeText.innerHTML += ch;
+
+    /* ✨ STRONGER GLOW AFTER EACH SENTENCE */
+    if(ch==="." || ch==="!" || ch==="🥹" || ch==="🤍"){
+      typeText.classList.add("glow-boost");
+      setTimeout(()=>typeText.classList.remove("glow-boost"),700);
+    }
+
+    setTimeout(typeWriter,80);
+  } else {
+  heartBurstFinal();
+  setTimeout(finalFade, 2500);
+}
+
+}
+
+
+/* DARK MODE */
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+/* 🖤 FINAL FADE TO BLACK */
+function finalFade(){
+  const fade = document.getElementById("finalFade");
+  fade.classList.add("show");
+}
+
+</script>
+
+</body>
+</html>
